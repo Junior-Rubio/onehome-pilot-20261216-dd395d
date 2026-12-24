@@ -1,5 +1,5 @@
-OneHome 2.1 pilot, modified RustDesk 1.5.5
+OneHome 2.2 pilot, modified RustDesk 1.5.5
 Original source: https://github.com/rustdesk/rustdesk/tree/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf
-Corresponding source, branding patch and build recipe: https://github.com/Junior-Rubio/onehome-pilot-20261216-dd395d
+Corresponding source, branding patch and build recipe: https://github.com/Junior-Rubio/onehome-pilot-20261216-dd395d/tree/onehome-2.2-acesso
 License AGPL-3.0. Original authors and copyright retained.
 Not an official RustDesk release.

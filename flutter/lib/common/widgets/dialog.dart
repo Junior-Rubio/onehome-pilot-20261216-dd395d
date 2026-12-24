@@ -971,11 +971,6 @@ _connectDialog(
   bool waitForAccept = false,
 }) async {
   final errUsername = ''.obs;
-  var rememberPassword = false;
-  if (passwordController != null) {
-    rememberPassword =
-        await bind.sessionGetRemember(sessionId: sessionId) ?? false;
-  }
   if (osUsernameController != null) {
     osUsernameController.addListener(() {
       if (errUsername.value.isNotEmpty) {
@@ -991,7 +986,7 @@ _connectDialog(
       closeConnection();
     }
 
-    submit() {
+    submit({bool rememberPassword = false}) {
       if (osUsernameController != null) {
         if (osUsernameController.text.trim().isEmpty) {
           errUsername.value = translate('Empty Username');
@@ -1044,21 +1039,6 @@ _connectDialog(
       );
     }
 
-    rememberWidget(
-      String desc,
-      bool remember,
-      ValueChanged<bool?>? onChanged,
-    ) {
-      return CheckboxListTile(
-        contentPadding: const EdgeInsets.all(0),
-        dense: true,
-        controlAffinity: ListTileControlAffinity.leading,
-        title: Text(desc),
-        value: remember,
-        onChanged: onChanged,
-      );
-    }
-
     osAccountWidget() {
       if (osUsernameController == null || osPasswordController == null) {
         return Offstage();
@@ -1103,15 +1083,9 @@ _connectDialog(
             controller: passwordController,
             autoFocus: osUsernameController == null,
           ),
-          rememberWidget(
-            translate('Remember password'),
-            rememberPassword,
-            (v) {
-              if (v != null) {
-                setState(() => rememberPassword = v);
-              }
-            },
-          ),
+          const SizedBox(height: 10),
+          descWidget(translate(
+              'Use a permanent password to remember authorized access.')),
         ],
       );
     }
@@ -1138,13 +1112,26 @@ _connectDialog(
           onPressed: cancel,
           isOutline: true,
         ),
-        dialogButton(
-          'OK',
-          icon: Icon(Icons.done_rounded),
-          onPressed: submit,
-        ),
+        if (passwordController != null)
+          dialogButton(
+            'Connect once',
+            onPressed: () => submit(),
+            isOutline: true,
+          ),
+        if (passwordController != null)
+          dialogButton(
+            'Connect and remember access',
+            icon: Icon(Icons.done_rounded),
+            onPressed: () => submit(rememberPassword: true),
+          )
+        else
+          dialogButton(
+            'OK',
+            icon: Icon(Icons.done_rounded),
+            onPressed: () => submit(),
+          ),
       ],
-      onSubmit: submit,
+      onSubmit: () => submit(),
       onCancel: cancel,
     );
   });

@@ -33,7 +33,7 @@ def plan(root, icon):
     edit(rc, lambda t: replace_one(replace_one(t, 'VALUE "FileDescription", "RustDesk Remote Desktop"', 'VALUE "FileDescription", "OneHome Remote Desktop (RustDesk)"'), 'VALUE "ProductName", "RustDesk"', 'VALUE "ProductName", "OneHome"'))
     def header(t):
         pattern = r'(?m)^([ \t]*)child: loadLogo\(\),[ \t]*$'
-        lines = ["child: const Column(", "  mainAxisSize: MainAxisSize.min,", "  children: [", "    Icon(Icons.home_rounded, size: 38, color: Color(0xFF167C72)),", "    Text('OneHome', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),", "    Text('Duas casas. Uma só conexão.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),", "    Text('Base RustDesk / AGPL-3.0', textAlign: TextAlign.center, style: TextStyle(fontSize: 10)),", "  ],", "),"]
+        lines = ["child: const Column(", "  mainAxisSize: MainAxisSize.min,", "  children: [", "    Icon(Icons.home_rounded, size: 38, color: Color(0xFF167C72)),", "    Text('OneHome 2.2', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),", "    Text('Duas casas. Uma só conexão.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),", "    Text('Base RustDesk / AGPL-3.0', textAlign: TextAlign.center, style: TextStyle(fontSize: 10)),", "  ],", "),"]
         out,n = re.subn(pattern,lambda m: '\n'.join(m.group(1)+x for x in lines),t)
         if n != 1: raise ValueError(f'Ancora do logotipo: {n}')
         return out
